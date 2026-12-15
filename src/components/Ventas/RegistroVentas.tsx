@@ -3,7 +3,7 @@ import Icon from "../../common/Icon";
 import GrillaRegistroVentas from "./GrillaRegistroVentas";
 import { API_URL } from "../../config";
 import toast from "react-hot-toast";
-import { formatearPeso, formatearFechaLarga } from "../../utils/formatear";
+import { formatearPeso, formatearFechaLarga, formatearFecha } from "../../utils/formatear";
 // =====================================================================
 // CONSTANTES Y FUNCIONES FUERA DEL COMPONENTE (no usan estado)
 // =====================================================================
@@ -80,11 +80,7 @@ const describirPeriodo = (desde: string, hasta: string) => {
   }
   return `Del ${formatearFecha(inicio)} al ${formatearFecha(fin)}`;
 };
-// "2026-11-30" -> "30/11/2026"
-const formatearFecha = (fecha: string) => {
-  const [anio, mes, dia] = fecha.split("-");
-  return `${dia}/${mes}/${anio}`;
-};
+
 
 // Total dividido cantidad. Si no hay ventas, devuelve 0.
 const calcularPromedio = (monto: number, cantidad: number) => {
