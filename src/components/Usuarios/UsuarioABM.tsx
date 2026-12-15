@@ -48,16 +48,10 @@
     // Un cadete no usa el sistema, así que no puede quedar habilitado
     const cadeteHabilitado =
       form.cargo === CARGO_SIN_ACCESO && form.estado === "habilitado";
-    useEffect(() => {
-      // ALTA: formulario vacío, nada que pedir
-      if (id === undefined) {
-        setForm(FORM_VACIO);
-        setCargando(false);
-        return;
-      }
-      cargarUsuario(id);
-    }, [id]);
 
+
+
+      
     const cargarUsuario = async (idUsuario: string) => {
       setCargando(true);
 
@@ -151,6 +145,18 @@
       toast.error("No se pudo conectar con el servidor.");
     }
   };
+
+    useEffect(() => {
+      // ALTA: formulario vacío, nada que pedir
+      if (id === undefined) {
+        setForm(FORM_VACIO);
+        setCargando(false);
+        return;
+      }
+      cargarUsuario(id);
+    }, [id]);
+
+
 
     // Mientras se carga el usuario a editar
     if (cargando) return <p className="text-sm text-gray-600">Cargando...</p>;

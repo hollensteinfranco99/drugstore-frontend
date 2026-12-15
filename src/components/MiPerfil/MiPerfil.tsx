@@ -2,7 +2,7 @@ import toast from "react-hot-toast";
 import { API_URL } from "../../config";
 import { validarPassword } from "../../utils/validarPassword";
 import CampoPassword from "./CampoPassword";
-import { useState, useEffect, type ReactElement } from "react";
+import { useState, useEffect} from "react";
 
 type Perfil = {
   nombre: string;
@@ -41,9 +41,6 @@ const Dato = ({ etiqueta, valor }: { etiqueta: string; valor: string }) => (
     <p className="text-sm text-gray-800 font-semibold">{valor}</p>
   </div>
 );
-
-const claseInput =
-  "w-full rounded-lg border border-gray-400 p-2 text-sm text-gray-800";
 
   
 const MiPerfil = () => {

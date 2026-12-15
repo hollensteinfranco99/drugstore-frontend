@@ -8,7 +8,7 @@ type Props = {
   onEliminar: (id: number) => void;
 };
 
-const AccionesUsuario = ({ row, onEliminar }: Props) => {
+const AccionesUsuario = ({ row }: Props) => {
   const navigate = useNavigate();
   const baseBtn = "flex items-center gap-1 text-sm rounded-md p-2";
 
@@ -22,22 +22,9 @@ const AccionesUsuario = ({ row, onEliminar }: Props) => {
       >
         <Icon name="editar" className="w-4 h-4" />
       </button>
-
-
     </div>
   );
 };
 
 export default AccionesUsuario;
 
-
-/*       <button
-        type="button"
-        title="Eliminar usuario"
-        onClick={() => {
-          if (confirm(`¿Eliminar a ${row.nombre}?`)) onEliminar(row.id);
-        }}
-        className={`rojo-grilla text-white ${baseBtn}`}
-      >
-        <Icon name="cerrar" className="w-4 h-4" />
-      </button> */

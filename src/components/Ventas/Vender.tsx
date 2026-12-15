@@ -66,27 +66,6 @@ const Vender = () => {
     setListadoAccesos([]);
   }
 };
-
-  // ---------------------------------------------------------------
-  // 2. EFECTOS
-  // ---------------------------------------------------------------
-
-  // Se ejecuta una sola vez, al abrir la pantalla (por el [] del final)
-  useEffect(() => {
-    cargarAccesos();
-  }, []);
-
-  // Búsqueda con "debounce": espera 300 ms desde la última tecla antes
-  // de buscar, así no se busca en cada letra que se escribe.
-  // Si el usuario sigue escribiendo, el return cancela el timer anterior.
-  useEffect(() => {
-    const temporizador = setTimeout(() => {
-      buscarProducto(texto);
-    }, 300);
-
-    return () => clearTimeout(temporizador);
-  }, [texto]);
-
   // ---------------------------------------------------------------
   // 3. BUSCAR Y AGREGAR PRODUCTOS
   // ---------------------------------------------------------------
@@ -112,6 +91,28 @@ const Vender = () => {
     setSugerencias([]);
   }
 };
+
+  // ---------------------------------------------------------------
+  // 2. EFECTOS
+  // ---------------------------------------------------------------
+
+  // Se ejecuta una sola vez, al abrir la pantalla (por el [] del final)
+  useEffect(() => {
+    cargarAccesos();
+  }, []);
+
+  // Búsqueda con "debounce": espera 300 ms desde la última tecla antes
+  // de buscar, así no se busca en cada letra que se escribe.
+  // Si el usuario sigue escribiendo, el return cancela el timer anterior.
+  useEffect(() => {
+    const temporizador = setTimeout(() => {
+      buscarProducto(texto);
+    }, 300);
+
+    return () => clearTimeout(temporizador);
+  }, [texto]);
+
+
 
   // Agrega un producto a la venta. Lo usan el buscador y los widgets.
   const agregarProducto = (prod: any) => {
