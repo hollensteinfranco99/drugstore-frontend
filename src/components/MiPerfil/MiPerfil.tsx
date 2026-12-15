@@ -3,7 +3,7 @@ import { API_URL } from "../../config";
 import { validarPassword } from "../../utils/validarPassword";
 import CampoPassword from "./CampoPassword";
 import { useState, useEffect} from "react";
-import { formatearFecha } from "../../utils/formatear";
+import { formatearFechaIso } from "../../utils/formatear";
 
 type Perfil = {
   nombre: string;
@@ -180,7 +180,7 @@ const handleSubmit = async (e: React.FormEvent) => {
           <Dato etiqueta="Cargo" valor={perfil.cargo} />
           <Dato
             etiqueta="Fecha de ingreso"
-            valor={formatearFecha(perfil.fechaIngreso)}
+            valor={formatearFechaIso(perfil.fechaIngreso)}
           />
         </div>
         <p className="text-xs text-gray-500 mt-4">

@@ -3,6 +3,7 @@ import GraficoRentabilidad from "./GraficoRentabilidad";
 import Icon from "../../../../common/Icon";
 import { API_URL } from "../../../../config";
 import { formatearPeso, formatearPorcentaje, formatearFecha } from "../../../../utils/formatear";
+import { calcularMargen } from "../../../../utils/calcular";
 // =====================================================================
 // TIPOS
 // =====================================================================
@@ -43,12 +44,6 @@ const claseSelect =
 // =====================================================================
 
 
-// Margen = qué porcentaje de lo vendido fue ganancia.
-// Ej: vendido 1000 y ganancia 300 -> 30
-const calcularMargen = (vendido: number, ganancia: number) => {
-  if (vendido <= 0) return 0;
-  return (ganancia / vendido) * 100;
-};
 
 // =====================================================================
 // COMPONENTE

@@ -2,7 +2,8 @@ import React from "react";
 import DataTable, { type TableColumn } from "react-data-table-component";
 import Icon from "../../common/Icon";
 import { Link } from "react-router-dom";
-import { formatearPeso, formatearFechaHoraLarga } from "../../utils/formatear";
+import { formatearPeso, formatearFechaHora } from "../../utils/formatear";
+import { formatearTexto } from "../../utils/formatearTexto";
 
 // =====================================================================
 // TIPOS
@@ -34,11 +35,6 @@ type Props = {
 // FUNCIONES AUXILIARES (no usan estado)
 // =====================================================================
 
-// "efectivo" -> "Efectivo"
-const textoMedioPago = (medioPago: string) => {
-  if (medioPago === "transferencia") return "Transferencia";
-  return "Efectivo";
-};
 
 // =====================================================================
 // ESTILOS DE LA TABLA (igual que los tuyos)
@@ -107,7 +103,7 @@ const GrillaRegistroVentas = ({
       name: "Fecha",
       selector: (row) => row.fecha, // se ordena por la fecha completa
 
-      format: (row) => formatearFechaHoraLarga(row.fecha),
+      format: (row) => formatearFechaHora(row.fecha),
       minWidth: "150px",
     },
     {
@@ -121,13 +117,13 @@ const GrillaRegistroVentas = ({
       selector: (row) => row.total,
 
       right: true,
-      format: (row) => `$${formatearPeso(row.total)}`,
+      format: (row) => `${formatearPeso(row.total)}`,
     },
     {
       name: "Pago",
       selector: (row) => row.medioPago,
 
-      format: (row) => textoMedioPago(row.medioPago),
+      format: (row) => formatearTexto(row.medioPago),
       minWidth: "120px",
     },
     {

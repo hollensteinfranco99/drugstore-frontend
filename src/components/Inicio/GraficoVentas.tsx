@@ -66,7 +66,7 @@ const GraficoVentas = () => {
           />
           <Tooltip
             cursor={{ fill: "#f3f4f6" }}
-            formatter={((value: number) => `${formatearPeso(value)}`) as any}
+            formatter={((value: number) => formatearPeso(value)) as any}
           />
           <Bar
             dataKey="ventas"

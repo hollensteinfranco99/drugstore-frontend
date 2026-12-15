@@ -38,10 +38,30 @@ export const formatearFechaIso = (fechaIso: string) => {
 
 // "2026-10-14T15:30:00.000Z" -> "14/10/2026 12:30"
 export const formatearFechaHora = (fechaIso: string) => {
-  // ...la de GrillaRegistroVentas
+  const fecha = new Date(fechaIso);
+  const dia = fecha.toLocaleDateString("es-AR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+  const hora = fecha.toLocaleTimeString("es-AR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  return `${dia} ${hora}`;
 };
 
 // "2026-10-14T15:30:00.000Z" -> "14 de octubre, 12:30"
 export const formatearFechaHoraLarga = (fechaIso: string) => {
-  // ...la de DetalleVenta
+  const fecha = new Date(fechaIso);
+  const dia = fecha.toLocaleDateString("es-AR", {
+    day: "numeric",
+    month: "long",
+  });
+  const hora = fecha.toLocaleTimeString("es-AR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return `${dia}, ${hora}`;
 };

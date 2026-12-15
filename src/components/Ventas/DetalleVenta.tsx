@@ -4,18 +4,13 @@ import { API_URL } from "../../config";
 import GrillaDetalleVenta from "../Ventas/GrillaDetalleVenta";
 import toast from "react-hot-toast";
 import "../../css/colores.css";
-import { formatearPeso, formatearFechaHora } from "../../utils/formatear";
+import { formatearPeso, formatearFechaHoraLarga } from "../../utils/formatear";
+import { formatearTexto } from "../../utils/formatearTexto";
 
 // =====================================================================
 // FUNCIONES FUERA DEL COMPONENTE (no usan estado)
 // =====================================================================
 
-
-// "efectivo" -> "Efectivo"
-const textoMedioPago = (medioPago: string) => {
-  if (medioPago === "transferencia") return "Transferencia";
-  return "Efectivo";
-};
 
 // =====================================================================
 // COMPONENTE
@@ -135,13 +130,13 @@ const manejarAnular = async () => {
           <div>
             <h1 className="text-lg font-bold">Venta #{venta.id}</h1>
             <span className="text-xs text-gray-500">
-              {formatearFechaHora(venta.fecha)} - Vendedor:{" "}
+              {formatearFechaHoraLarga(venta.fecha)} - Vendedor:{" "}
               {venta.vendedor ?? "—"}
             </span>
           </div>
           <div className="flex gap-2">
             <span className="rounded-lg px-2 py-1 text-xs estado-caja-topbar">
-              {textoMedioPago(venta.medioPago)}
+              {formatearTexto(venta.medioPago)}
             </span>
             {anulada && (
               <span className="rounded-lg px-2 py-1 text-xs bg-red-100 text-red-700">

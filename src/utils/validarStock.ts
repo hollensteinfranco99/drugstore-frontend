@@ -10,3 +10,7 @@ export function validarStock(cantidad: number, precioCosto: number) {
 
   return errores;
 }
+
+export const mensajeSinStock = (nombre: string, stock: number) => {
+  return `No hay stock suficiente de ${nombre}. Disponible: ${stock}.`;
+};

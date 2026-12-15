@@ -4,11 +4,14 @@ import GrillaRegistroVentas from "./GrillaRegistroVentas";
 import { API_URL } from "../../config";
 import toast from "react-hot-toast";
 import { formatearPeso, formatearFechaLarga, formatearFecha } from "../../utils/formatear";
+import { formatearTexto } from "../../utils/formatearTexto";
+import {validarRango} from '../../utils/validarRango';
+import { calcularPromedio } from "../../utils/calcular";
+
 // =====================================================================
 // CONSTANTES Y FUNCIONES FUERA DEL COMPONENTE (no usan estado)
 // =====================================================================
 
-const MAX_DIAS = 90; // el mismo máximo que valida el backend
 
 // "2026-12-09" (fecha de hoy según la hora local, no UTC)
 const hoy = () => {
@@ -81,32 +84,6 @@ const describirPeriodo = (desde: string, hasta: string) => {
   return `Del ${formatearFecha(inicio)} al ${formatearFecha(fin)}`;
 };
 
-
-// Total dividido cantidad. Si no hay ventas, devuelve 0.
-const calcularPromedio = (monto: number, cantidad: number) => {
-  if (cantidad === 0) return 0;
-  return monto / cantidad;
-};
-
-// Devuelve un mensaje si el rango no sirve, o "" si está bien.
-// Es el mismo chequeo del backend, para avisar sin hacer la consulta.
-const validarRango = (desde: string, hasta: string) => {
-  // Si falta una, el backend usa la otra: el rango es de 1 día
-  if (!desde || !hasta) return "";
-
-  if (desde > hasta) return "'Desde' no puede ser posterior a 'Hasta'";
-
-  const dias =
-    (new Date(hasta).getTime() - new Date(desde).getTime()) / 86400000;
-  if (dias > MAX_DIAS) return `El rango máximo es de ${MAX_DIAS} días`;
-
-  return "";
-};
-
-const ETIQUETAS_PAGO: Record<string, string> = {
-  efectivo: "Efectivo",
-  transferencia: "Transferencia",
-};
 
 const ETIQUETAS_ESTADO: Record<string, string> = {
   cobrado: "Cobradas",
@@ -249,7 +226,7 @@ const viendoHoy = inicio === hoy() && fin === hoy();
   if (filtros.pago !== "todos") {
     filtrosActivos.push({
       clave: "pago",
-      texto: `Pago: ${ETIQUETAS_PAGO[filtros.pago] ?? filtros.pago}`,
+      texto: `Pago: ${formatearTexto(filtros.pago)}`,
       quitar: () => aplicar({ pago: "todos" }),
     });
   }
@@ -467,7 +444,7 @@ const viendoHoy = inicio === hoy() && fin === hoy();
     {" "}
     · {ETIQUETAS_ESTADO[filtros.estado] ?? filtros.estado}
     {filtros.pago !== "todos" &&
-      ` · ${ETIQUETAS_PAGO[filtros.pago] ?? filtros.pago}`}
+      ` · ${formatearTexto(filtros.pago)}`}
   </span>
 </p>
       {/* TARJETAS */}

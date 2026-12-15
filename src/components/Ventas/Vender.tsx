@@ -3,6 +3,8 @@ import Icon from "../../common/Icon";
 import { API_URL } from "../../config";
 import "../../css/colores.css";
 import {formatearPeso} from "../../utils/formatear.ts";
+import { calcularTotal, calcularVuelto } from "../../utils/calcular.ts";
+import { mensajeSinStock } from "../../utils/validarStock.ts";
 
 // =====================================================================
 // TIPOS
@@ -50,6 +52,9 @@ const Vender = () => {
   const [montoRecibido, setMontoRecibido] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [guardando, setGuardando] = useState(false);
+
+   const total = calcularTotal(detalleVenta);
+  const vuelto = calcularVuelto(Number(montoRecibido), total);
 
   const cargarAccesos = async () => {
   try {
@@ -119,7 +124,7 @@ const Vender = () => {
   // Si al sumar uno más se pasa del stock, se corta acá
   if (cantidadActual + 1 > prod.stock) {
     setErrorStock(
-      `No hay stock suficiente de ${prod.nombre}. Disponible: ${prod.stock}.`,
+  mensajeSinStock(prod.nombre,prod.stock)
     );
     return;
   }
@@ -157,7 +162,7 @@ const Vender = () => {
   if (operacion === "suma") {
     if (item.cantidad + 1 > item.stock) {
       setErrorStock(
-        `No hay stock suficiente de ${item.nombre}. Disponible: ${item.stock}.`,
+          mensajeSinStock(item.nombre,item.stock)
       );
       return;
     }
@@ -185,18 +190,6 @@ const Vender = () => {
     setDetalleVenta(detalleVenta.filter((x) => x.codigo !== item.codigo));
   };
 
-  // Suma el subtotal (precio x cantidad) de cada renglón.
-  // No necesita useState: se recalcula solo en cada render.
-  const calcularTotal = () => {
-    let total = 0;
-
-    for (const item of detalleVenta) {
-      const subtotal = item.precioVenta * item.cantidad;
-      total = total + subtotal;
-    }
-
-    return total;
-  };
 
   // ---------------------------------------------------------------
   // 5. FUNCIONES DEL COBRO
@@ -215,19 +208,10 @@ const Vender = () => {
     setMostrarCobro(false);
   };
 
-  // Vuelto = lo que pagó - el total. Si todavía no alcanza, muestra 0
-  // (para no mostrar un vuelto negativo).
-  const calcularVuelto = () => {
-    const vuelto = Number(montoRecibido) - calcularTotal();
-
-    if (vuelto < 0) return 0;
-    return vuelto;
-  };
-
   // true si lo recibido cubre el total. Se usa para habilitar el botón.
   const alcanzaElMonto = () => {
     if (medioPago === "transferencia") return true;
-    return Number(montoRecibido) >= calcularTotal();
+    return Number(montoRecibido) >= total;
   };
 
   const confirmarVenta = async () => {
@@ -390,7 +374,7 @@ const Vender = () => {
           <div className="mt-2" aria-label="total-boton">
             <div className="flex border-t pt-5 border-gray-400 justify-between font-bold">
               <span>Total</span>
-              <span>{formatearPeso(calcularTotal())}</span>
+              <span>{formatearPeso(total)}</span>
             </div>
             {errorStock && (
               <p className="text-xs text-red-600 mt-2">{errorStock}</p>
@@ -417,7 +401,7 @@ const Vender = () => {
 
             <div className="flex justify-between font-semibold mb-4">
               <span>Total a cobrar</span>
-              <span>{formatearPeso(calcularTotal())}</span>
+              <span>{formatearPeso(total)}</span>
             </div>
             <div className="flex gap-2 mb-4">
               <button
@@ -460,7 +444,7 @@ const Vender = () => {
                 <div className="flex justify-between mt-4 text-sm">
                   <span>Vuelto a entregar</span>
                   <span className="font-bold text-lg">
-                    {formatearPeso(calcularVuelto())}
+                    {formatearPeso(vuelto)}
                   </span>
                 </div>
               </div>

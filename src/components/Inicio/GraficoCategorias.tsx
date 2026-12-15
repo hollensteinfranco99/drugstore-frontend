@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import { API_URL } from "../../config";
+import { formatearPeso } from "../../utils/formatear";
+
 
 const COLORES = ["#C49B29", "#333029", "#917A3C", "#F8B602", "#D6D3CB"];
 const MAX_CATEGORIAS = 4; // las demás se agrupan en "Resto"
@@ -9,7 +11,6 @@ const NOMBRE_OTROS = "Otros";
 type Categoria = { nombre: string; total: number };
 type Porcion = Categoria & { porcentaje: number; color: string };
 
-const formatearPesos = (valor: number) => `$${valor.toLocaleString("es-AR")}`;
 
 // Toma las 4 categorías que más vendieron, junta el resto en "Otros"
 // y le agrega a cada una su porcentaje y su color.
@@ -87,7 +88,7 @@ const GraficoCategorias = () => {
                     <Cell key={p.nombre} fill={p.color} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(v: any) => formatearPesos(v)} />
+                <Tooltip formatter={(v: any) => formatearPeso(v)} />
               </PieChart>
             </ResponsiveContainer>
           </div>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Icon from "../../../../common/Icon";
 import { API_URL } from "../../../../config";
-import { formatearPeso } from "../../../../utils/formatear";
+import { formatearPeso,formatearFecha } from "../../../../utils/formatear";
 
 // =====================================================================
 // TIPOS
@@ -46,11 +46,7 @@ const clasePildora = (activa: boolean) =>
 // 8 -> "08:00"
 const textoHora = (hora: number) => `${String(hora).padStart(2, "0")}:00`;
 
-// "2026-11-30" -> "30/11/2026"
-const formatearFecha = (fecha: string) => {
-  const [anio, mes, dia] = fecha.split("-");
-  return `${dia}/${mes}/${anio}`;
-};
+
 
 // 58000 -> "58k", 1200000 -> "1.2M" (para el texto arriba de las barras)
 const formatearCorto = (valor: number) => {
@@ -67,7 +63,7 @@ const formatearCorto = (valor: number) => {
 // Texto para tarjetas y tooltips: "14 ventas" o "$58.000"
 const textoValor = (valor: number, queMostrar: QueMostrar) => {
   if (queMostrar === "ventas") return `${valor} ventas`;
-  return `$${formatearPeso(valor)}`;
+  return `${formatearPeso(valor)}`;
 };
 
 // =====================================================================
