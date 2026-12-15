@@ -17,9 +17,9 @@ const PanelTareasAdmin = () => {
         <Link
           to="/vender"
           aria-label="Vender"
-          className="flex-1 text-black border border-gray-300 rounded-lg px-4 py-3 font-medium flex items-center justify-center gap-2 hover:bg-gray-200 transition-all md:text-base lg:text-lg"
+          className="shrink-0 md:flex-1 text-black border border-gray-300 rounded-lg px-3 py-3 font-medium flex items-center justify-center gap-2 hover:bg-gray-200 transition-all md:px-4 md:text-base lg:text-lg"
         >
-          <Icon name="carrito" className="w-4 h-4 img-color" />
+          <Icon name="carrito" className="w-5 h-5 img-color" />
           <span className="hidden md:inline">Vender</span>
         </Link>
         <BuscadorProductos />

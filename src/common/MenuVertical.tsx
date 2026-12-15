@@ -21,33 +21,7 @@ const MenuVertical = (props: any) => {
     props.abierto ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
   }`}
 >
-        {/* Cerrar sesión: siempre al fondo del menú */}
-      <div className="mt-auto pt-3 border-t border-white/10">
-        <button
-          type="button"
-          onClick={() => {
-            cerrarMenu();
-            props.cerrarSesion();
-          }}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors"
-        >
-          <svg
-            className="w-4 h-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <path d="m16 17 5-5-5-5" />
-            <path d="M21 12H9" />
-          </svg>
-          Cerrar sesión
-        </button>
-      </div>
+
       {/* Listas de opciones navegacion */}
       <nav className="flex flex-col gap-1">
         <div>
@@ -137,6 +111,34 @@ const MenuVertical = (props: any) => {
           </div>
         )}
       </nav>
+
+              {/* Cerrar sesión: siempre al fondo del menú */}
+      <div className="mt-auto pt-3 border-t border-white/10">
+        <button
+          type="button"
+          onClick={() => {
+            cerrarMenu();
+            props.cerrarSesion();
+          }}
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors"
+        >
+          <svg
+            className="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <path d="m16 17 5-5-5-5" />
+            <path d="M21 12H9" />
+          </svg>
+          Cerrar sesión
+        </button>
+      </div>
     </aside>
   );
 };

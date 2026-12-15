@@ -7,7 +7,6 @@ type Resumen = {
   variacion: number | null; // null = la semana pasada no hubo ventas
   stockBajoCantidad: number;
   stockBajoNombres: string[];
-  valorInventario: number;
 };
 
 const formatearPesos = (valor: number) => `$${valor.toLocaleString("es-AR")}`;
@@ -48,11 +47,10 @@ const TarjetasResumen = () => {
     variacion,
     stockBajoCantidad,
     stockBajoNombres,
-    valorInventario,
   } = resumen;
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+    <section className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
       {/* 1. Ventas de hoy */}
       <article className="bg-white border border-gray-200 rounded-lg p-4 flex flex-col items-start min-h-30">
         <h2 className="text-xs text-gray-500 font-medium">Ventas de hoy</h2>
@@ -93,16 +91,7 @@ const TarjetasResumen = () => {
         </div>
       </article>
 
-      {/* 3. Valor del inventario */}
-      <article className="bg-white border border-gray-200 rounded-lg p-4 flex flex-col items-start min-h-30">
-        <h2 className="text-xs text-gray-500 font-medium">
-          Valor del inventario
-        </h2>
-        <p className="font-medium text-2xl mt-1">
-          {formatearPesos(valorInventario)}
-        </p>
-        <p className="text-xs text-gray-500 mt-auto">A precio de costo</p>
-      </article>
+
     </section>
   );
 };
