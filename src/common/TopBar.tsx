@@ -11,6 +11,8 @@ import "../css/colores.css";
 //   cerrarSesion         -> función para salir
 const TopBar = (props: any) => {
   const sesion = props.sesion;
+  // Encargado -> panel de control | Vendedor -> pantalla de ventas
+const inicio = props.esAdmin ? "/" : "/vender";
 
   return (
     <header className="topbar h-14 color-top-bar items-center gap-2 px-4 z-50 ">
@@ -29,13 +31,13 @@ const TopBar = (props: any) => {
         </button>
 
         {/* Link en vez de <a>: navega sin recargar toda la página */}
-        <div className="flex gap-1 items-center">
-          <img
-            src="/images/aleman-market-logo.svg"
-            alt="Aleman Market"
-            className="h-9 w-auto"
-          />
-        </div>
+          <Link to={inicio} aria-label="Ir al inicio" className="flex gap-1 items-center">
+  <img
+    src="/images/aleman-market-logo.svg"
+    alt="Aleman Market"
+    className="h-9 w-auto"
+  />
+</Link>
       </section>
 
       <section

@@ -49,7 +49,9 @@ function App() {
     localStorage.setItem(CLAVE_SESION, JSON.stringify(datos));
     setSesion(datos);
     toast.success(
-      datos?.nombre ? `Sesión iniciada. ¡Hola, ${datos.nombre}!` : "Sesión iniciada"
+      datos?.nombre
+        ? `Sesión iniciada. ¡Hola, ${datos.nombre}!`
+        : "Sesión iniciada",
     );
   };
 
@@ -94,7 +96,8 @@ function App() {
         setAbierto={setAbierto}
         sesion={sesion}
         cerrarSesion={cerrarSesion}
-      ></TopBar>
+        esAdmin={esAdmin}
+      />
       {/* Overlay oscuro — solo aparece cuando el menú está abierto */}
       {abierto && (
         <div
@@ -105,11 +108,11 @@ function App() {
 
       <div className="flex">
         <MenuVertical
-  abierto={abierto}
-  setAbierto={setAbierto}
-  esAdmin={esAdmin}
-  cerrarSesion={cerrarSesion}
-/>
+          abierto={abierto}
+          setAbierto={setAbierto}
+          esAdmin={esAdmin}
+          cerrarSesion={cerrarSesion}
+        />
         <main className="min-w-0 flex-1 px-4 pt-20 bg-gray-100 lg:ml-64">
           <Routes>
             <Route path="/" element={soloAdmin(<PanelTareasAdmin />)} />
@@ -122,7 +125,10 @@ function App() {
               path="/reportes/rentabilidad"
               element={soloAdmin(<ReporteRentabilidad />)}
             />
-            <Route path="/reportes/mapaCalor" element={soloAdmin(<MapaCalor />)} />
+            <Route
+              path="/reportes/mapaCalor"
+              element={soloAdmin(<MapaCalor />)}
+            />
 
             <Route path="/productos" element={<ProductoConsulta />} />
             <Route path="/nuevoproducto" element={<NuevoProducto />} />
