@@ -1,6 +1,5 @@
 import React from "react";
 import DataTable, { type TableColumn } from "react-data-table-component";
-
 // =====================================================================
 // TIPOS
 // =====================================================================
