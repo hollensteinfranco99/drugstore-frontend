@@ -105,10 +105,11 @@ function App() {
 
       <div className="flex">
         <MenuVertical
-          abierto={abierto}
-          setAbierto={setAbierto}
-          esAdmin={esAdmin}
-        ></MenuVertical>
+  abierto={abierto}
+  setAbierto={setAbierto}
+  esAdmin={esAdmin}
+  cerrarSesion={cerrarSesion}
+/>
         <main className="min-w-0 flex-1 px-4 pt-20 bg-gray-100 lg:ml-64">
           <Routes>
             <Route path="/" element={soloAdmin(<PanelTareasAdmin />)} />

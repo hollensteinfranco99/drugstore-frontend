@@ -8,17 +8,21 @@ import FormaPago from "./FormaPago";
 import TarjetasResumen from "./TarjetaResumen";
 import BuscadorProductos from "./BuscarProductos";
 import { Link } from "react-router-dom";
-import "../../css/colores.css"
+import "../../css/colores.css";
 
 const PanelTareasAdmin = () => {
   return (
     <Fragment>
       <section className="flex gap-3 mb-4">
-        <Link to="/vender" className=" flex-1 text-black border border-gray-300 rounded-lg px-4 py-3 md:text-lg font-medium flex items-center justify-center gap-2 hover:bg-gray-200 transition-all">
+        <Link
+          to="/vender"
+          aria-label="Vender"
+          className="flex-1 text-black border border-gray-300 rounded-lg px-4 py-3 font-medium flex items-center justify-center gap-2 hover:bg-gray-200 transition-all md:text-base lg:text-lg"
+        >
           <Icon name="carrito" className="w-4 h-4 img-color" />
-          Vender
+          <span className="hidden md:inline">Vender</span>
         </Link>
-        <BuscadorProductos/>
+        <BuscadorProductos />
       </section>
 
       <TarjetasResumen />
@@ -35,7 +39,7 @@ const PanelTareasAdmin = () => {
         <article className="md:col-span-2 bg-white border border-gray-200 rounded-lg p-4">
           <GraficoTopProductos />
         </article>
-        
+
         <article className="bg-white border border-gray-200 rounded-lg p-4">
           <FormaPago />
         </article>
