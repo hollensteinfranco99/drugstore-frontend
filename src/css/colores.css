@@ -1,0 +1,83 @@
+.rojo-apagado{
+    background: rgb(237, 189, 189);
+    color: rgb(110, 9, 9);
+}
+.rojo-texto{
+    color: rgb(110, 9, 9);
+}
+.rojo{
+    background-color: rgba(220, 38, 38);
+}
+.estado-caja-topbar{
+    background: rgba(202, 234, 199);
+    color: rgba(0, 98, 40);
+}
+.amarillo-grilla{
+    background-color: rgba(255, 222, 33);
+}
+.rojo-grilla{
+    background-color: rgba(227, 54, 20);
+}
+.warning-color{
+    background-color: rgba(240, 177, 31);
+    color: rgba(112, 73, 0);
+}
+
+
+
+
+.color-menu-lateral{
+    background-color: #333029;
+}
+.hover-menu-lateral:hover{
+    background-color: #5E553A;
+}
+
+.color-top-bar{
+    background-color: #f8b602;
+}
+.menu-item{
+    color: #E0E0DF;
+}
+.menu-item-activo{
+    color: #FFFFFF;
+    background: rgba(248, 182, 2, 0.16);
+  border-left: 3px solid #f8b602;
+}
+.img-color{
+    color:#f8b602;
+}
+.color-usuario{
+    background-color: #333029;
+    color: #f8b602;
+}
+.color-carbon{
+    color: #3f3d37;
+}
+.menu-seccion{
+    color: #A3A29F;
+}
+
+.usuario-menu{
+      border-radius: 8px;
+    background-color: #f8b602   ;
+  transition: background 0.15s;
+}
+.usuario-menu:hover {
+  background: rgba(51, 48, 41, 0.12); /* amarillo apenas más oscuro, ≈ #E0A607 */
+}
+
+
+.top-productos{
+    background-color: #C49B29;
+}
+.tarjeta-alerta{
+    background-color: #FDE9E4;
+    border: 1px solid #F4C4B8;
+}
+.tarjeta-alerta .subtitulo{
+    color: #9A3A25;
+}
+.tarjeta-alerta .titulo{
+    color: #7A2A18;
+}

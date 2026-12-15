@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #F6F4EE;
+}
+@media print {
+  header, aside, nav, .no-imprimir { display: none !important; }
+}

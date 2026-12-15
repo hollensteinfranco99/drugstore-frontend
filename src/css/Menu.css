@@ -1,0 +1,11 @@
+.topbar{
+    display: flex;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+}
+
+.menu-vertical{
+    padding-top: 4.5rem;
+}
