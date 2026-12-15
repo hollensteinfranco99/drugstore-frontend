@@ -160,7 +160,7 @@ const manejarAnular = async () => {
         <div className="flex justify-between mt-6 text-sm">
           <div>
             <p className="text-xs text-gray-500">Método de pago</p>
-            <p className="font-semibold">{textoMedioPago(venta.medioPago)}</p>
+            <p className="font-semibold">{formatearTexto(venta.medioPago)}</p>
           </div>
           <div>
             <p className="text-xs text-gray-500">Estado</p>
