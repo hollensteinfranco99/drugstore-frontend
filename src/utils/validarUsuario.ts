@@ -1,5 +1,6 @@
 import { validarPassword } from "./validarPassword";
 
+export const CARGOS = ["Encargado", "Vendedor", "Cadete"];
 
 // El cadete no usa el sistema: no tiene email ni contraseña
 export const CARGO_SIN_ACCESO = "Cadete";
