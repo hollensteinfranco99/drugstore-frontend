@@ -138,7 +138,7 @@ const ETIQUETAS_ESTADO: Record<string, string> = {
 // Estilo común de los inputs y selects (igual que en Usuarios)
 const claseCampo =
   "w-full border border-gray-400 rounded-lg px-3 py-2 text-sm text-gray-700 bg-white";
-
+const claseFecha = `${claseCampo} min-w-0 max-w-full appearance-none h-[38px] text-left`;
 // =====================================================================
 // COMPONENTE
 // =====================================================================
@@ -387,54 +387,54 @@ const viendoHoy = inicio === hoy() && fin === hoy();
 
           {/* Fila 2: fechas + tipo de pago + estado */}
           <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <label className="flex flex-col gap-1 text-xs text-gray-600 font-medium">
-              Desde
-              <input
-                type="date"
-                value={borrador.desde}
-                max={borrador.hasta || undefined}
-                onChange={(e) => cambiarBorrador({ desde: e.target.value })}
-                className={claseCampo}
-              />
-            </label>
+  <label className="flex flex-col gap-1 min-w-0 text-xs text-gray-600 font-medium">
+    Desde
+    <input
+      type="date"
+      value={borrador.desde}
+      max={borrador.hasta || undefined}
+      onChange={(e) => cambiarBorrador({ desde: e.target.value })}
+      className={claseFecha}
+    />
+  </label>
 
-            <label className="flex flex-col gap-1 text-xs text-gray-600 font-medium">
-              Hasta
-              <input
-                type="date"
-                value={borrador.hasta}
-                min={borrador.desde || undefined}
-                onChange={(e) => cambiarBorrador({ hasta: e.target.value })}
-                className={claseCampo}
-              />
-            </label>
+  <label className="flex flex-col gap-1 min-w-0 text-xs text-gray-600 font-medium">
+    Hasta
+    <input
+      type="date"
+      value={borrador.hasta}
+      min={borrador.desde || undefined}
+      onChange={(e) => cambiarBorrador({ hasta: e.target.value })}
+      className={claseFecha}
+    />
+  </label>
 
-            <label className="flex flex-col gap-1 text-xs text-gray-600 font-medium">
-              Tipo de pago
-              <select
-                value={borrador.pago}
-                onChange={(e) => cambiarBorrador({ pago: e.target.value })}
-                className={`${claseCampo} cursor-pointer`}
-              >
-                <option value="todos">Todos los pagos</option>
-                <option value="efectivo">Efectivo</option>
-                <option value="transferencia">Transferencia</option>
-              </select>
-            </label>
+  <label className="flex flex-col gap-1 min-w-0 text-xs text-gray-600 font-medium">
+    Tipo de pago
+    <select
+      value={borrador.pago}
+      onChange={(e) => cambiarBorrador({ pago: e.target.value })}
+      className={`${claseCampo} cursor-pointer`}
+    >
+      <option value="todos">Todos los pagos</option>
+      <option value="efectivo">Efectivo</option>
+      <option value="transferencia">Transferencia</option>
+    </select>
+  </label>
 
-            <label className="flex flex-col gap-1 text-xs text-gray-600 font-medium">
-              Estado
-              <select
-                value={borrador.estado}
-                onChange={(e) => cambiarBorrador({ estado: e.target.value })}
-                className={`${claseCampo} cursor-pointer`}
-              >
-                <option value="cobrado">Cobradas</option>
-                <option value="anulada">Anuladas</option>
-                <option value="todos">Todas</option>
-              </select>
-            </label>
-          </div>
+  <label className="flex flex-col gap-1 min-w-0 text-xs text-gray-600 font-medium">
+    Estado
+    <select
+      value={borrador.estado}
+      onChange={(e) => cambiarBorrador({ estado: e.target.value })}
+      className={`${claseCampo} cursor-pointer`}
+    >
+      <option value="cobrado">Cobradas</option>
+      <option value="anulada">Anuladas</option>
+      <option value="todos">Todas</option>
+    </select>
+  </label>
+</div>
         </form>
 
         {errorRango && (
@@ -496,30 +496,22 @@ const viendoHoy = inicio === hoy() && fin === hoy();
   aria-label="resumen"
   className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4"
 >
-  <div className="bg-white border border-gray-400 rounded-lg p-4">
-    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-      <p className="text-xs text-gray-500 font-medium">{tituloCantidad}</p>
-      <EtiquetaPeriodo texto={periodoCorto} />
-    </div>
-    <p className="text-2xl font-medium mt-1">{cantidadTarjeta}</p>
+  <div className="bg-white border border-gray-400 rounded-lg p-4 flex flex-col items-start gap-1">
+    <EtiquetaPeriodo texto={periodoCorto} />
+    <p className="text-xs text-gray-500 font-medium mt-1">{tituloCantidad}</p>
+    <p className="text-2xl font-medium">{cantidadTarjeta}</p>
   </div>
 
-  <div className="bg-white border border-gray-400 rounded-lg p-4">
-    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-      <p className="text-xs text-gray-500 font-medium">{tituloMonto}</p>
-      <EtiquetaPeriodo texto={periodoCorto} />
-    </div>
-    <p className="text-2xl font-medium mt-1">
-      {formatearPrecio(montoTarjeta)}
-    </p>
+  <div className="bg-white border border-gray-400 rounded-lg p-4 flex flex-col items-start gap-1">
+    <EtiquetaPeriodo texto={periodoCorto} />
+    <p className="text-xs text-gray-500 font-medium mt-1">{tituloMonto}</p>
+    <p className="text-2xl font-medium">{formatearPrecio(montoTarjeta)}</p>
   </div>
 
-  <div className="col-span-2 sm:col-span-1 bg-white border border-gray-400 rounded-lg p-4">
-    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-      <p className="text-xs text-gray-500 font-medium">{tituloPromedio}</p>
-      <EtiquetaPeriodo texto={periodoCorto} />
-    </div>
-    <p className="text-2xl font-medium mt-1">
+  <div className="col-span-2 sm:col-span-1 bg-white border border-gray-400 rounded-lg p-4 flex flex-col items-start gap-1">
+    <EtiquetaPeriodo texto={periodoCorto} />
+    <p className="text-xs text-gray-500 font-medium mt-1">{tituloPromedio}</p>
+    <p className="text-2xl font-medium">
       {formatearPrecio(calcularPromedio(montoTarjeta, cantidadTarjeta))}
     </p>
   </div>

@@ -166,6 +166,7 @@ const ReporteRentabilidad = () => {
       <style>{`
         @media print {
           @page { size: A4; margin: 0; }
+          * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           body * { visibility: hidden; }
           #hoja-reporte, #hoja-reporte * { visibility: visible; }
           #hoja-reporte {
@@ -224,7 +225,7 @@ const ReporteRentabilidad = () => {
       {/* LA HOJA (lo único que sale en el PDF) */}
       <div
         id="hoja-reporte"
-        className="bg-white mx-auto shadow-md w-full max-w-[210mm] min-h-[297mm] p-4 sm:p-[15mm]"
+        className="bg-white mx-auto shadow-md w-full max-w-[210mm] min-h-[297mm] p-4 sm:p-[15mm] print:p-[15mm]"
       >
         {/* Encabezado */}
         <div className="flex justify-between items-end pb-3 border-b-2 border-black">
@@ -234,7 +235,9 @@ const ReporteRentabilidad = () => {
               alt="Aleman Market"
               className="h-9 mb-3 w-auto"
             />
-            <h1 className="text-2xl font-bold">Rentabilidad de ventas</h1>
+            <h1 className="text-xl sm:text-2xl print:text-2xl font-bold">
+              Rentabilidad de ventas
+            </h1>
           </div>
           <div className="text-right">
             <p className="text-xs text-gray-500">Período</p>
@@ -249,23 +252,25 @@ const ReporteRentabilidad = () => {
           </div>
         </div>
 
-        {/* Tres métricas (grid de 3 columnas fijas) */}
-        <div className="grid grid-cols-3 gap-3 mt-5">
-          <div className="bg-gray-50 rounded-lg p-4">
+        {/* Tres métricas: en celular 2 + 1 ancha; en hoja A4 las 3 en fila */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 print:grid-cols-3 gap-2 sm:gap-3 print:gap-3 mt-5">
+          <div className="bg-gray-50 rounded-lg p-3 sm:p-4 print:p-4 min-w-0">
             <p className="text-xs text-gray-500">Total vendido</p>
-            <p className="text-xl font-medium mt-1">
+            <p className="text-base sm:text-xl print:text-xl font-medium mt-1 break-words">
               {formatearPrecio(totalVendido)}
             </p>
           </div>
-          <div className="bg-gray-50 rounded-lg p-4">
+
+          <div className="bg-gray-50 rounded-lg p-3 sm:p-4 print:p-4 min-w-0">
             <p className="text-xs text-gray-500">Costo de mercadería</p>
-            <p className="text-xl font-medium mt-1">
+            <p className="text-base sm:text-xl print:text-xl font-medium mt-1 break-words">
               {formatearPrecio(totalCosto)}
             </p>
           </div>
-          <div className="bg-green-100 rounded-lg p-4">
+
+          <div className="bg-green-100 col-span-2 sm:col-span-1 print:col-span-1 rounded-lg p-3 sm:p-4 print:p-4 min-w-0">
             <p className="text-xs text-green-700">Ganancia</p>
-            <p className="text-xl font-medium mt-1 text-green-700">
+            <p className="text-base sm:text-xl print:text-xl font-medium mt-1 text-green-700 break-words">
               {formatearPrecio(totalGanancia)}
             </p>
             <p className="text-xs text-green-700 mt-0.5">
@@ -283,8 +288,9 @@ const ReporteRentabilidad = () => {
           Margen = qué porcentaje de lo vendido fue ganancia.
         </p>
 
-        <div className="overflow-x-auto">
-          <div className="min-w-[520px]">
+        {/* En celular se desliza de costado; al imprimir se ve completa */}
+        <div className="overflow-x-auto print:overflow-visible">
+          <div className="min-w-[520px] print:min-w-0">
             {/* Encabezado de la tabla */}
             <div
               className={`grid ${COLUMNAS} gap-2 text-xs text-gray-500 pb-2 border-b border-gray-300`}
@@ -303,7 +309,7 @@ const ReporteRentabilidad = () => {
                 key={p.productoId}
                 className={`grid ${COLUMNAS} gap-2 items-center text-xs py-2 border-b border-gray-200`}
               >
-                <span>{p.nombre}</span>
+                <span className="min-w-0 break-words">{p.nombre}</span>
                 <span className="text-right">{p.unidades}</span>
                 <span className="text-right">{formatearPrecio(p.vendido)}</span>
                 <span className="text-right">{formatearPrecio(p.costo)}</span>
