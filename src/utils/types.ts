@@ -8,3 +8,9 @@ export type ItemVenta = {
   stock: number;
   [clave: string]: any;
 };
+export type Producto = {
+  id: number;
+  nombre: string;
+  codigo: string;
+  precioVenta: number;
+};

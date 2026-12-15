@@ -8,6 +8,8 @@ import { mensajeSinStock } from "../../utils/validarStock.ts";
 import type { ItemVenta } from "../../utils/types.ts";
 import ModalCobro from "./ModalCobro.tsx";
 import VentaActual from "./VentaActual.tsx";
+import ListaAccesos from "./ListaAccesos.tsx";
+import BuscadorProductos from "./BuscadorProductos.tsx";
 
 // =====================================================================
 // COMPONENTE
