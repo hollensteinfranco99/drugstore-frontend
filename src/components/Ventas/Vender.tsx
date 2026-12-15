@@ -1,7 +1,9 @@
 import React, { Fragment, useEffect, useState } from "react";
 import Icon from "../../common/Icon";
-import "../../css/colores.css";
 import { API_URL } from "../../config";
+import "../../css/colores.css";
+import {formatearPeso} from "../../utils/formatear.ts";
+
 // =====================================================================
 // TIPOS
 // =====================================================================
@@ -20,14 +22,6 @@ type ItemVenta = {
 };
 
 
-// Convierte un número a moneda. Ej: 5000 -> "$ 5.000"
-const formatearPrecio = (valor: number) => {
-  return valor.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  });
-};
 
 // =====================================================================
 // COMPONENTE
@@ -337,7 +331,7 @@ const Vender = () => {
                   </p>
                   <p className="font-medium">{prod.nombre}</p>
                   <p className="text-xs text-gray-500 font-medium">
-                    {formatearPrecio(prod.precioVenta)}
+                    {formatearPeso(prod.precioVenta)}
                   </p>
                 </div>
               ))}
@@ -362,7 +356,7 @@ const Vender = () => {
                 <div className="text-sm flex justify-between">
                   <span>{item.nombre}</span>
                   <span>
-                    {formatearPrecio(item.precioVenta * item.cantidad)}
+                    {formatearPeso(item.precioVenta * item.cantidad)}
                   </span>
                 </div>
                 <div className="flex gap-2 items-center border-b pb-2 bg-white border-gray-400">
@@ -380,7 +374,7 @@ const Vender = () => {
                     <Icon className="w-4 h-4" name="suma"></Icon>
                   </button>
                   <span className="text-xs text-gray-700 font-semibold">
-                    {formatearPrecio(item.precioVenta)}
+                    {formatearPeso(item.precioVenta)}
                   </span>
                   <button
                     onClick={() => eliminarItem(item)}
@@ -396,7 +390,7 @@ const Vender = () => {
           <div className="mt-2" aria-label="total-boton">
             <div className="flex border-t pt-5 border-gray-400 justify-between font-bold">
               <span>Total</span>
-              <span>{formatearPrecio(calcularTotal())}</span>
+              <span>{formatearPeso(calcularTotal())}</span>
             </div>
             {errorStock && (
               <p className="text-xs text-red-600 mt-2">{errorStock}</p>
@@ -423,7 +417,7 @@ const Vender = () => {
 
             <div className="flex justify-between font-semibold mb-4">
               <span>Total a cobrar</span>
-              <span>{formatearPrecio(calcularTotal())}</span>
+              <span>{formatearPeso(calcularTotal())}</span>
             </div>
             <div className="flex gap-2 mb-4">
               <button
@@ -466,7 +460,7 @@ const Vender = () => {
                 <div className="flex justify-between mt-4 text-sm">
                   <span>Vuelto a entregar</span>
                   <span className="font-bold text-lg">
-                    {formatearPrecio(calcularVuelto())}
+                    {formatearPeso(calcularVuelto())}
                   </span>
                 </div>
               </div>

@@ -6,6 +6,7 @@ import { API_URL } from "../../config";
 import "../../css/general.css";
 import "../../css/colores.css";
 import toast from "react-hot-toast";
+import { formatearPeso } from "../../utils/formatear.ts";
 
 // El backend devuelve categoriaId (número), no el nombre.
 type ProductoApi = ProductosData & { categoriaId: number };
@@ -17,12 +18,6 @@ const leerEsAdmin = () => {
   return sesion?.cargo === "Encargado";
 };
 
-const formatearPesos = (n: number) =>
-  n.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  });
 
 const VerProductoBM = () => {
   const { id } = useParams();
@@ -203,13 +198,13 @@ const reactivar = async () => {
             <div className="border-b border-gray-400 flex justify-between py-2">
               <span className="text-sm text-gray-600 font-semibold">Precio Costo</span>
               <span className="text-sm font-semibold">
-                {formatearPesos(precioCosto)}
+                {formatearPeso(precioCosto)}
               </span>
             </div>
             <div className="flex justify-between py-2">
               <span className="text-sm text-gray-600 font-semibold">Precio Venta</span>
               <span className="text-sm font-semibold">
-                {formatearPesos(precioVenta)}
+                {formatearPeso(precioVenta)}
               </span>
             </div>
           </article>

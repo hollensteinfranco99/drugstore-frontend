@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, ResponsiveContainer, YAxis, Tooltip, LabelList } from "recharts";
 import { API_URL } from "../../config";
+import { formatearPeso } from "../../utils/formatear";
 
 const NOMBRES_DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
@@ -65,7 +66,7 @@ const GraficoVentas = () => {
           />
           <Tooltip
             cursor={{ fill: "#f3f4f6" }}
-            formatter={((value: number) => `$${value}`) as any}
+            formatter={((value: number) => `${formatearPeso(value)}`) as any}
           />
           <Bar
             dataKey="ventas"

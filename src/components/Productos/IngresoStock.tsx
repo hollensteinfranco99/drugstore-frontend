@@ -6,6 +6,7 @@ import { formatearTexto } from "../../utils/formatearTexto";
 import { validarStock } from "../../utils/validarStock";
 import { API_URL } from "../../config";
 import toast from "react-hot-toast";
+import { formatearPeso } from "../../utils/formatear";
 
 // El backend devuelve categoriaId (número), no el nombre.
 type ProductoApi = ProductosData & { categoriaId: number };
@@ -370,11 +371,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                     Costo total del ingreso
                   </span>
                   <span className="text-lg font-bold">
-                    {costoTotal.toLocaleString("es-AR", {
-                      style: "currency",
-                      currency: "ARS",
-                      maximumFractionDigits: 0,
-                    })}
+                    {formatearPeso(costoTotal)}
                   </span>
                 </div>
               </article>

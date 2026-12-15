@@ -1,4 +1,3 @@
-import React from "react";
 import {
   BarChart,
   Bar,
@@ -7,6 +6,7 @@ import {
   ResponsiveContainer,
   LabelList,
 } from "recharts";
+import { formatearPeso } from "../../../../utils/formatear";
 
 type Props = {
   productos: { nombre: string; costo: number; ganancia: number }[];
@@ -14,13 +14,6 @@ type Props = {
 
 const COLOR_COSTO = "#d1d5db";
 const COLOR_GANANCIA = "#4ade80";
-
-const formatearPrecio = (valor: number) =>
-  valor.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  });
 
 const GraficoRentabilidad = ({ productos }: Props) => {
   if (productos.length === 0) return null;
@@ -102,7 +95,7 @@ const GraficoRentabilidad = ({ productos }: Props) => {
               dataKey="ganancia"
               position="right"
               style={{ fontSize: 11, fill: "#6b7280" }}
-              formatter={((value: number) => formatearPrecio(value)) as any}
+              formatter={((value: number) => formatearPeso(value)) as any}
             />
           </Bar>
         </BarChart>

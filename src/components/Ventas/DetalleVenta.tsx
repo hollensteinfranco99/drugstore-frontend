@@ -1,37 +1,15 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import GrillaDetalleVenta from "../Ventas/GrillaDetalleVenta";
 import { API_URL } from "../../config";
-import "../../css/colores.css";
+import GrillaDetalleVenta from "../Ventas/GrillaDetalleVenta";
 import toast from "react-hot-toast";
+import "../../css/colores.css";
+import { formatearPeso, formatearFechaHora } from "../../utils/formatear";
 
 // =====================================================================
 // FUNCIONES FUERA DEL COMPONENTE (no usan estado)
 // =====================================================================
 
-const formatearPrecio = (valor: number) => {
-  return valor.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  });
-};
-
-// "2026-10-14T15:30:00.000Z" -> "14 de octubre, 12:30"
-const formatearFechaHora = (fechaIso: string) => {
-  const fecha = new Date(fechaIso);
-
-  const dia = fecha.toLocaleDateString("es-AR", {
-    day: "numeric",
-    month: "long",
-  });
-  const hora = fecha.toLocaleTimeString("es-AR", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
-  return `${dia}, ${hora}`;
-};
 
 // "efectivo" -> "Efectivo"
 const textoMedioPago = (medioPago: string) => {
@@ -181,7 +159,7 @@ const manejarAnular = async () => {
       <section className="mt-6 border-t border-gray-300 pt-4">
         <div className="flex justify-between text-lg font-bold">
           <span>Total</span>
-          <span>{formatearPrecio(venta.total)}</span>
+          <span>{formatearPeso(venta.total)}</span>
         </div>
 
         <div className="flex justify-between mt-6 text-sm">

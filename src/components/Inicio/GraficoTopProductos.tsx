@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { API_URL } from "../../config";
 import "../../css/colores.css"
+import { formatearPeso } from "../../utils/formatear";
 
 type Producto = { productoId: number; nombre: string; ganancia: number };
 
-const formatearPesos = (valor: number) => `$${valor.toLocaleString("es-AR")}`;
 
 const GraficoTopProductos = () => {
   const [productos, setProductos] = useState<Producto[]>([]);
@@ -46,7 +46,7 @@ const GraficoTopProductos = () => {
               {/* Nombre y monto arriba, barra abajo: se lee bien también en celular */}
               <div className="flex justify-between text-xs mb-1">
                 <span className="text-gray-600 truncate pr-2">{p.nombre}</span>
-                <span className="font-medium shrink-0">{formatearPesos(p.ganancia)}</span>
+                <span className="font-medium shrink-0">{formatearPeso(p.ganancia)}</span>
               </div>
               <div className="h-2 bg-gray-200 rounded-full">
                 <div

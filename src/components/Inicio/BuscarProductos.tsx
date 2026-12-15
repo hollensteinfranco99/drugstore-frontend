@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Icon from "../../common/Icon";
 import { API_URL } from "../../config";
+import { formatearPeso } from "../../utils/formatear";
 
 type Producto = {
   id: number;
@@ -59,7 +60,7 @@ const BuscadorProductos = () => {
               </div>
               <div className="text-right shrink-0">
                 <p className="font-medium">
-                  ${Number(p.precioVenta).toLocaleString("es-AR")}
+                  ${formatearPeso(Number(p.precioVenta))}
                 </p>
                 <p
                   className={`text-xs ${p.stock <= p.stockMinimo ? "text-red-600" : "text-gray-500"}`}

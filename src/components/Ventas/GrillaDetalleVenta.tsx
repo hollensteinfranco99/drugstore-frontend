@@ -1,5 +1,5 @@
-import React from "react";
 import DataTable, { type TableColumn } from "react-data-table-component";
+import { formatearPeso } from "../../utils/formatear.ts";
 // =====================================================================
 // TIPOS
 // =====================================================================
@@ -22,14 +22,6 @@ type Props = {
 // FUNCIONES AUXILIARES (no usan estado)
 // =====================================================================
 
-// 5000 -> "$ 5.000"
-const formatearPrecio = (valor: number) => {
-  return valor.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  });
-};
 
 // =====================================================================
 // COLUMNAS
@@ -56,14 +48,14 @@ const columnas: TableColumn<ItemDetalle>[] = [
     selector: (row) => row.precioVenta,
     sortable: true,
     right: true,
-    format: (row) => formatearPrecio(row.precioVenta),
+    format: (row) => formatearPeso(row.precioVenta),
   },
   {
     name: "Subtotal",
     selector: (row) => row.subtotal,
     sortable: true,
     right: true,
-    format: (row) => formatearPrecio(row.subtotal),
+    format: (row) => formatearPeso(row.subtotal),
   },
 ];
 

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { API_URL } from "../../config";
 import "../../css/colores.css";
+import { formatearPeso } from "../../utils/formatear";
 
 type Pagos = { efectivo: number; transferencia: number };
 
-const formatearPesos = (valor: number) => `$${valor.toLocaleString("es-AR")}`;
 
 const FormaPago = () => {
   const [pagos, setPagos] = useState<Pagos>({ efectivo: 0, transferencia: 0 });
@@ -60,7 +60,7 @@ const FormaPago = () => {
               <li key={f.nombre} className="flex items-center gap-2 text-xs text-gray-600">
                 <span className={`w-2.5 h-2.5 rounded-sm shrink-0 ${f.color}`} />
                 <span className="flex-1 truncate">{f.nombre}</span>
-                <span className="font-medium text-gray-900">{formatearPesos(f.monto)}</span>
+                <span className="font-medium text-gray-900">{formatearPeso(f.monto)}</span>
                 <span className="w-9 text-right">{f.porcentaje}%</span>
               </li>
             ))}

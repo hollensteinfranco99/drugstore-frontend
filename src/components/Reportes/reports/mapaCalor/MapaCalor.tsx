@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Icon from "../../../../common/Icon";
 import { API_URL } from "../../../../config";
+import { formatearPeso } from "../../../../utils/formatear";
 
 // =====================================================================
 // TIPOS
@@ -66,7 +67,7 @@ const formatearCorto = (valor: number) => {
 // Texto para tarjetas y tooltips: "14 ventas" o "$58.000"
 const textoValor = (valor: number, queMostrar: QueMostrar) => {
   if (queMostrar === "ventas") return `${valor} ventas`;
-  return `$${Math.round(valor).toLocaleString("es-AR")}`;
+  return `$${formatearPeso(valor)}`;
 };
 
 // =====================================================================

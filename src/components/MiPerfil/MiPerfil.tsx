@@ -3,6 +3,7 @@ import { API_URL } from "../../config";
 import { validarPassword } from "../../utils/validarPassword";
 import CampoPassword from "./CampoPassword";
 import { useState, useEffect} from "react";
+import { formatearFecha } from "../../utils/formatear";
 
 type Perfil = {
   nombre: string;
@@ -22,11 +23,6 @@ const obtenerIniciales = (nombre: string) => {
   const segunda = palabras[1]?.[0] ?? "";
   return (primera + segunda).toUpperCase();
 };
-
-// "2022-03-15T00:00:00.000Z" -> "15/03/2022"
-// timeZone "UTC" evita que la fecha se corra un día por la hora local
-const formatearFecha = (fechaIso: string) =>
-  new Date(fechaIso).toLocaleDateString("es-AR", { timeZone: "UTC" });
 
 // Borra el token y vuelve a la raíz: sin token, la app muestra el login
 const cerrarSesion = () => {

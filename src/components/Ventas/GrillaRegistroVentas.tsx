@@ -2,6 +2,7 @@ import React from "react";
 import DataTable, { type TableColumn } from "react-data-table-component";
 import Icon from "../../common/Icon";
 import { Link } from "react-router-dom";
+import { formatearPeso, formatearFechaHoraLarga } from "../../utils/formatear";
 
 // =====================================================================
 // TIPOS
@@ -32,23 +33,6 @@ type Props = {
 // =====================================================================
 // FUNCIONES AUXILIARES (no usan estado)
 // =====================================================================
-
-// "2026-10-14T15:30:00.000Z" -> "14/10/2026 12:30" (hora local)
-// Ahora hay rangos de varios días, así que la fecha también se muestra.
-const formatearFechaHora = (fechaIso: string) => {
-  const fecha = new Date(fechaIso);
-  const dia = fecha.toLocaleDateString("es-AR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-  const hora = fecha.toLocaleTimeString("es-AR", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
-  return `${dia} ${hora}`; // "30/11/2026 16:58"
-};
 
 // "efectivo" -> "Efectivo"
 const textoMedioPago = (medioPago: string) => {
@@ -123,7 +107,7 @@ const GrillaRegistroVentas = ({
       name: "Fecha",
       selector: (row) => row.fecha, // se ordena por la fecha completa
 
-      format: (row) => formatearFechaHora(row.fecha),
+      format: (row) => formatearFechaHoraLarga(row.fecha),
       minWidth: "150px",
     },
     {
@@ -137,7 +121,7 @@ const GrillaRegistroVentas = ({
       selector: (row) => row.total,
 
       right: true,
-      format: (row) => `$${row.total.toLocaleString("es-AR")}`,
+      format: (row) => `$${formatearPeso(row.total)}`,
     },
     {
       name: "Pago",

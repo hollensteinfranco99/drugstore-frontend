@@ -1,9 +1,11 @@
+import GrillaProductos, { type ProductosData } from "./GrillaProductos";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import GrillaProductos, { type ProductosData } from "./GrillaProductos";
-import Icon from "../../common/Icon";
 import { API_URL } from "../../config";
+import Icon from "../../common/Icon";
 import toast from "react-hot-toast";
+import { formatearPeso } from "../../utils/formatear";
+
 
 type ProductoApi = ProductosData & { categoriaId: number };
 type Categoria = { id: number; descripcion: string };
@@ -43,12 +45,7 @@ async function obtenerProductos(
   return respuesta.json();
 }
 
-const formatearPesos = (n: number) =>
-  n.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  });
+
 
 const ProductosConsulta = () => {
   const esAdmin = leerEsAdmin();
@@ -261,7 +258,7 @@ const manejarReactivar = async (producto: ProductosData) => {
               Valor del inventario
             </h2>
             <p className="font-medium text-2xl mt-1">
-              {formatearPesos(resumen.valorInventario)}
+              {formatearPeso(resumen.valorInventario)}
             </p>
           </div>
         </article>

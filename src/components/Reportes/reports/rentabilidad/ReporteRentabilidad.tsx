@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import GraficoRentabilidad from "./GraficoRentabilidad";
 import Icon from "../../../../common/Icon";
 import { API_URL } from "../../../../config";
-
+import { formatearPeso, formatearPorcentaje, formatearFecha } from "../../../../utils/formatear";
 // =====================================================================
 // TIPOS
 // =====================================================================
@@ -42,24 +42,6 @@ const claseSelect =
 // FUNCIONES FUERA DEL COMPONENTE (no usan estado)
 // =====================================================================
 
-const formatearPrecio = (valor: number) => {
-  return valor.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  });
-};
-
-// 32.5 -> "32,5%"
-const formatearPorcentaje = (valor: number) => {
-  return valor.toLocaleString("es-AR", { maximumFractionDigits: 1 }) + "%";
-};
-
-// "2026-12-01" -> "01/12/2026"
-const formatearFecha = (fecha: string) => {
-  const [anio, mes, dia] = fecha.split("-");
-  return `${dia}/${mes}/${anio}`;
-};
 
 // Margen = qué porcentaje de lo vendido fue ganancia.
 // Ej: vendido 1000 y ganancia 300 -> 30
@@ -257,21 +239,21 @@ const ReporteRentabilidad = () => {
           <div className="bg-gray-50 rounded-lg p-3 sm:p-4 print:p-4 min-w-0">
             <p className="text-xs text-gray-500">Total vendido</p>
             <p className="text-base sm:text-xl print:text-xl font-medium mt-1 break-words">
-              {formatearPrecio(totalVendido)}
+              {formatearPeso(totalVendido)}
             </p>
           </div>
 
           <div className="bg-gray-50 rounded-lg p-3 sm:p-4 print:p-4 min-w-0">
             <p className="text-xs text-gray-500">Costo de mercadería</p>
             <p className="text-base sm:text-xl print:text-xl font-medium mt-1 break-words">
-              {formatearPrecio(totalCosto)}
+              {formatearPeso(totalCosto)}
             </p>
           </div>
 
           <div className="bg-green-100 col-span-2 sm:col-span-1 print:col-span-1 rounded-lg p-3 sm:p-4 print:p-4 min-w-0">
             <p className="text-xs text-green-700">Ganancia</p>
             <p className="text-base sm:text-xl print:text-xl font-medium mt-1 text-green-700 break-words">
-              {formatearPrecio(totalGanancia)}
+              {formatearPeso(totalGanancia)}
             </p>
             <p className="text-xs text-green-700 mt-0.5">
               Margen {formatearPorcentaje(margenTotal)}
@@ -311,12 +293,12 @@ const ReporteRentabilidad = () => {
               >
                 <span className="min-w-0 break-words">{p.nombre}</span>
                 <span className="text-right">{p.unidades}</span>
-                <span className="text-right">{formatearPrecio(p.vendido)}</span>
-                <span className="text-right">{formatearPrecio(p.costo)}</span>
+                <span className="text-right">{formatearPeso(p.vendido)}</span>
+                <span className="text-right">{formatearPeso(p.costo)}</span>
 
                 <div className="flex justify-end">
                   <div className="bg-green-100 w-full text-green-700 font-medium rounded px-1.5 py-0.5 text-right">
-                    {formatearPrecio(p.ganancia)}
+                    {formatearPeso(p.ganancia)}
                   </div>
                 </div>
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { API_URL } from "../../config";
 import { Link } from "react-router-dom";
-
+import { formatearPeso } from "../../utils/formatear";
 type Resumen = {
   ventasHoy: number;
   variacion: number | null; // null = la semana pasada no hubo ventas
@@ -9,7 +9,6 @@ type Resumen = {
   stockBajoNombres: string[];
 };
 
-const formatearPesos = (valor: number) => `$${valor.toLocaleString("es-AR")}`;
 
 // Arma el texto "Coca-Cola, Alfajor Jorgito y 4 más"
 const textoStockBajo = (nombres: string[], cantidad: number) => {
@@ -54,7 +53,7 @@ const TarjetasResumen = () => {
       {/* 1. Ventas de hoy */}
       <article className="bg-white border border-gray-200 rounded-lg p-4 flex flex-col items-start min-h-30">
         <h2 className="text-xs text-gray-500 font-medium">Ventas de hoy</h2>
-        <p className="font-medium text-2xl mt-1">{formatearPesos(ventasHoy)}</p>
+        <p className="font-medium text-2xl mt-1">{formatearPeso(ventasHoy)}</p>
         {variacion !== null && (
           <p
             className={`font-medium text-xs mt-auto ${

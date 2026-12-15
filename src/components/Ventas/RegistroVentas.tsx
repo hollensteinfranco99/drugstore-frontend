@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "../../common/Icon";
 import GrillaRegistroVentas from "./GrillaRegistroVentas";
 import { API_URL } from "../../config";
 import toast from "react-hot-toast";
-
+import { formatearPeso, formatearFechaLarga } from "../../utils/formatear";
 // =====================================================================
 // CONSTANTES Y FUNCIONES FUERA DEL COMPONENTE (no usan estado)
 // =====================================================================
@@ -48,23 +48,6 @@ const EtiquetaPeriodo = ({ texto }: { texto: string }) => (
   </span>
 );
 
-const formatearPrecio = (valor: number) => {
-  return valor.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  });
-};
-// "2026-12-09" -> "miércoles 9 de diciembre de 2026"
-const formatearFechaLarga = (fecha: string) => {
-  const [anio, mes, dia] = fecha.split("-").map(Number);
-  return new Date(anio, mes - 1, dia).toLocaleDateString("es-AR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-};
 
 
 // Versión corta para las tarjetas: "Hoy", "13/12/2026", "01/12 – 14/12"
@@ -505,14 +488,14 @@ const viendoHoy = inicio === hoy() && fin === hoy();
   <div className="bg-white border border-gray-400 rounded-lg p-4 flex flex-col items-start gap-1">
     <EtiquetaPeriodo texto={periodoCorto} />
     <p className="text-xs text-gray-500 font-medium mt-1">{tituloMonto}</p>
-    <p className="text-2xl font-medium">{formatearPrecio(montoTarjeta)}</p>
+    <p className="text-2xl font-medium">{formatearPeso(montoTarjeta)}</p>
   </div>
 
   <div className="col-span-2 sm:col-span-1 bg-white border border-gray-400 rounded-lg p-4 flex flex-col items-start gap-1">
     <EtiquetaPeriodo texto={periodoCorto} />
     <p className="text-xs text-gray-500 font-medium mt-1">{tituloPromedio}</p>
     <p className="text-2xl font-medium">
-      {formatearPrecio(calcularPromedio(montoTarjeta, cantidadTarjeta))}
+      {formatearPeso(calcularPromedio(montoTarjeta, cantidadTarjeta))}
     </p>
   </div>
 </section>
