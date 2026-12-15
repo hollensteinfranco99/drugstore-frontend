@@ -1,15 +1,13 @@
-import React, { Fragment, useEffect, useState } from "react";
-import Icon from "../../common/Icon";
+import { Fragment, useEffect, useState } from "react";
 import { API_URL } from "../../config";
 import "../../css/colores.css";
-import { formatearPeso } from "../../utils/formatear.ts";
-import { calcularTotal, calcularVuelto } from "../../utils/calcular.ts";
-import { mensajeSinStock } from "../../utils/validarStock.ts";
-import type { ItemVenta } from "../../utils/types.ts";
-import ModalCobro from "./ModalCobro.tsx";
-import VentaActual from "./VentaActual.tsx";
-import ListaAccesos from "./ListaAccesos.tsx";
-import BuscadorProductos from "./BuscadorProductos.tsx";
+import { calcularTotal, calcularVuelto } from "../../utils/calcular";
+import { mensajeSinStock } from "../../utils/validarStock";
+import type { ItemVenta, Producto } from "../../utils/types";
+import ModalCobro from "./ModalCobro";
+import VentaActual from "./VentaActual";
+import ListaAccesos from "./ListaAccesos";
+import BuscadorProductos from "./BuscadorProductos";
 
 // =====================================================================
 // COMPONENTE
@@ -26,10 +24,10 @@ const Vender = () => {
 
   // Buscador
   const [texto, setTexto] = useState("");
-  const [sugerencias, setSugerencias] = useState<any[]>([]);
+  const [sugerencias, setSugerencias] = useState<Producto[]>([]);
 
   // Productos que se muestran como widgets
-  const [listadoAccesos, setListadoAccesos] = useState<any[]>([]);
+  const [listadoAccesos, setListadoAccesos] = useState<Producto[]>([]);
 
   // Modal de cobro
   const [mostrarCobro, setMostrarCobro] = useState(false);
@@ -51,6 +49,7 @@ const Vender = () => {
       setListadoAccesos([]);
     }
   };
+
   // ---------------------------------------------------------------
   // 3. BUSCAR Y AGREGAR PRODUCTOS
   // ---------------------------------------------------------------
@@ -98,7 +97,7 @@ const Vender = () => {
   }, [texto]);
 
   // Agrega un producto a la venta. Lo usan el buscador y los widgets.
-  const agregarProducto = (prod: any) => {
+  const agregarProducto = (prod: Producto) => {
     if (!prod) return;
 
     // Cuántos hay en la venta de este producto
@@ -238,16 +237,16 @@ const Vender = () => {
 
   return (
     <Fragment>
-    <div className="flex flex-col lg:flex-row h-full gap-4 p-4">
-      <section className="flex flex-col grow">
-        <BuscadorProductos
-          texto={texto}
-          sugerencias={sugerencias}
-          onCambiarTexto={setTexto}
-          onAgregar={agregarProducto}
-        />
-        <ListaAccesos accesos={listadoAccesos} onAgregar={agregarProducto} />
-      </section>
+      <div className="flex flex-col lg:flex-row h-full gap-4 p-4">
+        <section className="flex flex-col grow">
+          <BuscadorProductos
+            texto={texto}
+            sugerencias={sugerencias}
+            onCambiarTexto={setTexto}
+            onAgregar={agregarProducto}
+          />
+          <ListaAccesos accesos={listadoAccesos} onAgregar={agregarProducto} />
+        </section>
 
         <VentaActual
           items={detalleVenta}

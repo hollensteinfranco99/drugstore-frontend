@@ -13,4 +13,5 @@ export type Producto = {
   nombre: string;
   codigo: string;
   precioVenta: number;
+  stock: number;
 };
