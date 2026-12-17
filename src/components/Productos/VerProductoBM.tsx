@@ -7,7 +7,7 @@ import "../../css/general.css";
 import "../../css/colores.css";
 import toast from "react-hot-toast";
 import { formatearPeso } from "../../utils/formatear.ts";
-import { confirmar } from "../../utils/confirmar.ts";
+import { confirmar } from "../../utils/confirmar";
 
 // El backend devuelve categoriaId (número), no el nombre.
 type ProductoApi = ProductosData & { categoriaId: number };
