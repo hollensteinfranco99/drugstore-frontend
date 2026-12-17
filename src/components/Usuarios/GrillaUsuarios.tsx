@@ -7,8 +7,7 @@ export interface UsuariosData {
   dni: string;
   cargo: string;
   estado: string;
-  email: string; // el cadete no tiene: no usa el sistema
-  eliminado?: boolean;
+  email: string;
 }
 
 interface GrillaProps {
@@ -19,7 +18,6 @@ interface GrillaProps {
   limite: number;
   onCambiarPagina: (pagina: number) => void;
   onCambiarLimite: (limite: number) => void;
-  onEliminar: (id: number) => void;
 }
 
 const estilosPersonalizados = {
@@ -53,7 +51,6 @@ const GrillaUsuarios = ({
   limite,
   onCambiarPagina,
   onCambiarLimite,
-  onEliminar,
 }: GrillaProps) => {
   const columnas: TableColumn<UsuariosData>[] = [
     { name: "Nombre", selector: (row) => row.nombre, grow: 2, wrap: true },
@@ -77,7 +74,7 @@ const GrillaUsuarios = ({
     },
     {
       name: "Acciones",
-      cell: (row) => <AccionesUsuario row={row} onEliminar={onEliminar} />,
+      cell: (row) => <AccionesUsuario row={row} />,
       ignoreRowClick: true,
     },
   ];

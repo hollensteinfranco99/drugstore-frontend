@@ -5,7 +5,6 @@ import "../../css/colores.css";
 
 type Props = {
   row: UsuariosData;
-  onEliminar: (id: number) => void;
 };
 
 const AccionesUsuario = ({ row }: Props) => {
@@ -27,4 +26,3 @@ const AccionesUsuario = ({ row }: Props) => {
 };
 
 export default AccionesUsuario;
-

@@ -42,17 +42,13 @@ const UsuarioABM = () => {
   // Muestra u oculta el texto de las dos contraseñas
   const [verPassword, setVerPassword] = useState(false);
 
-  // ¿Ya tenía una contraseña guardada antes de editar?
-  // Si no, al editar la contraseña es obligatoria.
-  const [teniaAcceso, setTeniaAcceso] = useState(false);
-
   const cargarUsuario = async (idUsuario: string) => {
     setCargando(true);
 
     try {
       const respuesta = await fetch(`${API_URL}/usuarios/${idUsuario}`);
 
-      // No existe, está eliminado o el id es inválido
+      // No existe o el id es inválido
       if (!respuesta.ok) {
         navigate("/usuarios", { replace: true });
         return;
@@ -66,7 +62,6 @@ const UsuarioABM = () => {
         password: "",
         repetirPassword: "",
       });
-      setTeniaAcceso(Boolean(usuario.email));
       setCargando(false);
     } catch (error) {
       console.error(error);
@@ -80,12 +75,13 @@ const UsuarioABM = () => {
     // Si ya se está enviando, ignoramos el segundo clic
     if (guardando) return;
 
-    // 1. Validar. Contraseña obligatoria si no tenía una guardada
-    const nuevos = validarUsuario(form, !teniaAcceso);
+    // 1. Validar. La contraseña es obligatoria solo al crear
+    const nuevos = validarUsuario(form, !esEdicion);
     setErrores(nuevos);
     if (Object.keys(nuevos).length > 0) return;
 
     // 2. Armar lo que se envía (repetirPassword no se envía)
+    
     const datos = {
       nombre: formatearTexto(form.nombre),
       dni: form.dni.trim(),
@@ -117,7 +113,7 @@ const UsuarioABM = () => {
         return;
       }
 
-      // El usuario ya no existe (lo eliminaron mientras lo editabas)
+      // El usuario no existe
       if (respuesta.status === 404) {
         toast.error("El usuario ya no existe.");
         navigate("/usuarios", { replace: true });
@@ -265,7 +261,7 @@ const UsuarioABM = () => {
           <article className="grid grid-cols-6 gap-2 border-b border-gray-400 pb-6">
             <div className="pb-4 pt-2 col-span-6">
               <span className="text-sm font-bold text-black">
-                Cargo y estado
+                {esEdicion ? "Cargo y estado" : "Cargo"}
               </span>
             </div>
 
@@ -286,34 +282,37 @@ const UsuarioABM = () => {
               {errores.cargo && <p className={claseError}>{errores.cargo}</p>}
             </div>
 
-            <div className="flex flex-col col-span-6 md:col-span-3">
-              <span className={claseEtiqueta}>Estado</span>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setForm({ ...form, estado: "habilitado" })}
-                  className={`flex-1 rounded-md border px-2 py-1 text-sm transition-all ${
-                    form.estado === "habilitado"
-                      ? "border-green-300 bg-green-100 text-green-700"
-                      : "border-gray-400 text-gray-700 hover:bg-gray-50"
-                  }`}
-                >
-                  Habilitado
-                </button>
+            {/* Estado: solo al editar (al crear queda "habilitado") */}
+            {esEdicion && (
+              <div className="flex flex-col col-span-6 md:col-span-3">
+                <span className={claseEtiqueta}>Estado</span>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setForm({ ...form, estado: "habilitado" })}
+                    className={`flex-1 rounded-md border px-2 py-1 text-sm transition-all ${
+                      form.estado === "habilitado"
+                        ? "border-green-300 bg-green-100 text-green-700"
+                        : "border-gray-400 text-gray-700 hover:bg-gray-50"
+                    }`}
+                  >
+                    Habilitado
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => setForm({ ...form, estado: "inhabilitado" })}
-                  className={`flex-1 rounded-md border px-2 py-1 text-sm transition-all ${
-                    form.estado === "inhabilitado"
-                      ? "border-red-300 bg-red-100 text-red-700"
-                      : "border-gray-400 text-gray-700 hover:bg-gray-50"
-                  }`}
-                >
-                  Inhabilitado
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setForm({ ...form, estado: "inhabilitado" })}
+                    className={`flex-1 rounded-md border px-2 py-1 text-sm transition-all ${
+                      form.estado === "inhabilitado"
+                        ? "border-red-300 bg-red-100 text-red-700"
+                        : "border-gray-400 text-gray-700 hover:bg-gray-50"
+                    }`}
+                  >
+                    Inhabilitado
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </article>
 
           {/* ============================== Acceso al sistema =================== */}
@@ -357,7 +356,7 @@ const UsuarioABM = () => {
                   {verPassword ? "Ocultar" : "Mostrar"}
                 </button>
               </div>
-              {teniaAcceso && (
+              {esEdicion && (
                 <p className="text-xs text-gray-500 mt-1">
                   Dejala vacía para mantener la actual.
                 </p>

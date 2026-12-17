@@ -4,7 +4,6 @@ import Icon from "../../common/Icon";
 import GrillaUsuarios, { type UsuariosData } from "./GrillaUsuarios";
 import { CARGOS } from "../../utils/validarUsuario";
 import { API_URL } from "../../config";
-import toast from "react-hot-toast";
 
 async function obtenerUsuarios(
   pagina: number,
@@ -37,8 +36,8 @@ const UsuarioConsulta = () => {
   const [textoBusqueda, setTextoBusqueda] = useState("");
   const [busqueda, setBusqueda] = useState("");
   const [cargo, setCargo] = useState("todo");
-  // Por defecto solo se ven los habilitados; el select permite ver el resto
-  const [estado, setEstado] = useState("habilitado");
+  // Por defecto se ven todos; el select permite filtrar por estado
+  const [estado, setEstado] = useState("todo");
 
   const [pagina, setPagina] = useState(1);
   const [limite, setLimite] = useState(10);
@@ -47,7 +46,6 @@ const UsuarioConsulta = () => {
     datos: UsuariosData[];
     total: number;
   }>({ datos: [], total: 0 });
-  const [recarga, setRecarga] = useState(0);
 
   useEffect(() => {
     const cargar = async () => {
@@ -71,36 +69,12 @@ const UsuarioConsulta = () => {
       }
     };
     cargar();
-  }, [pagina, limite, busqueda, cargo, estado, recarga]);
+  }, [pagina, limite, busqueda, cargo, estado]);
 
   const cambiarLimite = (nuevoLimite: number) => {
     setLimite(nuevoLimite);
     setPagina(1);
   };
-
-  // Borrado lógico en "usuarios"
-  const eliminar = async (id: number) => {
-  try {
-    const respuesta = await fetch(`${API_URL}/usuarios/${id}`, {
-      method: "DELETE",
-    });
-
-    if (!respuesta.ok) {
-      const { mensaje } = await respuesta.json();
-      toast.error(mensaje || "No se pudo eliminar el usuario.");
-      return;
-    }
-
-    toast.success("Usuario eliminado");
-
-    // Le suma 1 a "recarga": como está en las dependencias del useEffect,
-    // dispara de nuevo la consulta y el usuario eliminado desaparece
-    setRecarga((r) => r + 1);
-  } catch (error) {
-    console.error(error);
-    toast.error("No se pudo conectar con el servidor.");
-  }
-};
 
   const buscar = () => {
     setBusqueda(textoBusqueda);
@@ -128,67 +102,68 @@ const UsuarioConsulta = () => {
         </article>
 
         <article
-  aria-label="buscador"
-  className="grid grid-cols-4 md:grid-cols-[1fr_auto_11rem_11rem] gap-1 my-2"
->
-  <div className="relative col-span-3 md:col-span-1">
-    <Icon
-      name="buscar"
-      className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
-    />
-    <input
-      type="text"
-      placeholder="Buscar por nombre, DNI o email"
-      className="bg-white w-full h-full pl-9 pr-3 py-2 rounded-lg border border-gray-400 text-sm"
-      value={textoBusqueda}
-      onChange={(e) => setTextoBusqueda(e.target.value)}
-      onKeyDown={(e) => e.key === "Enter" && buscar()}
-    />
-  </div>
-  <div className="col-span-1">
-    <button
-      type="button"
-      onClick={buscar}
-      className="bg-black rounded-md border text-white text-sm px-3 py-2"
-    >
-      Buscar
-    </button>
-  </div>
-  <div className="col-span-2 md:col-span-1">
-    <select
-      name="cargo"
-      id="cargo"
-      value={cargo}
-      onChange={(e) => {
-        setCargo(e.target.value);
-        setPagina(1);
-      }}
-      className="w-full border bg-white border-gray-400 rounded-lg px-3 py-2 text-sm text-gray-700 cursor-pointer"
-    >
-      <option value="todo">Todos los cargos</option>
-      {CARGOS.map((c) => (
-        <option key={c} value={c}>
-          {c}
-        </option>
-      ))}
-    </select>
-  </div>
-  <div className="col-span-2 md:col-span-1">
-    <select
-      name="estado"
-      id="estado"
-      value={estado}
-      onChange={(e) => {
-        setEstado(e.target.value);
-        setPagina(1);
-      }}
-      className="w-full border bg-white border-gray-400 rounded-lg px-3 py-2 text-sm text-gray-700 cursor-pointer"
-    >
-      <option value="habilitado">Habilitado</option>
-      <option value="inhabilitado">Inhabilitado</option>
-    </select>
-  </div>
-</article>
+          aria-label="buscador"
+          className="grid grid-cols-4 md:grid-cols-[1fr_auto_11rem_11rem] gap-1 my-2"
+        >
+          <div className="relative col-span-3 md:col-span-1">
+            <Icon
+              name="buscar"
+              className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
+            />
+            <input
+              type="text"
+              placeholder="Buscar por nombre, DNI o email"
+              className="bg-white w-full h-full pl-9 pr-3 py-2 rounded-lg border border-gray-400 text-sm"
+              value={textoBusqueda}
+              onChange={(e) => setTextoBusqueda(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && buscar()}
+            />
+          </div>
+          <div className="col-span-1">
+            <button
+              type="button"
+              onClick={buscar}
+              className="bg-black rounded-md border text-white text-sm px-3 py-2"
+            >
+              Buscar
+            </button>
+          </div>
+          <div className="col-span-2 md:col-span-1">
+            <select
+              name="cargo"
+              id="cargo"
+              value={cargo}
+              onChange={(e) => {
+                setCargo(e.target.value);
+                setPagina(1);
+              }}
+              className="w-full border bg-white border-gray-400 rounded-lg px-3 py-2 text-sm text-gray-700 cursor-pointer"
+            >
+              <option value="todo">Todos los cargos</option>
+              {CARGOS.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="col-span-2 md:col-span-1">
+            <select
+              name="estado"
+              id="estado"
+              value={estado}
+              onChange={(e) => {
+                setEstado(e.target.value);
+                setPagina(1);
+              }}
+              className="w-full border bg-white border-gray-400 rounded-lg px-3 py-2 text-sm text-gray-700 cursor-pointer"
+            >
+              <option value="todo">Todos los estados</option>
+              <option value="habilitado">Habilitado</option>
+              <option value="inhabilitado">Inhabilitado</option>
+            </select>
+          </div>
+        </article>
 
         <article className="my-4 rounded-lg border border-gray-400">
           <GrillaUsuarios
@@ -199,7 +174,6 @@ const UsuarioConsulta = () => {
             limite={limite}
             onCambiarPagina={setPagina}
             onCambiarLimite={cambiarLimite}
-            onEliminar={eliminar}
           />
         </article>
       </section>

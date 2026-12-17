@@ -9,8 +9,6 @@ const EMAIL_REGEX = /^\S+@\S+\.\S+$/; // algo@algo.algo
 // Devuelve un objeto con un mensaje por cada campo que está mal.
 // Si no hay errores, devuelve un objeto vacío.
 //
-// passwordObligatoria: true al crear, o al editar a alguien que todavía
-//                      no tenía contraseña guardada.
 export const validarUsuario = (form: any, passwordObligatoria: boolean) => {
   const errores: Record<string, string> = {};
 
@@ -46,15 +44,17 @@ export const validarUsuario = (form: any, passwordObligatoria: boolean) => {
     errores.email = "El email no puede superar los 100 caracteres.";
   }
 
-  // Si no es obligatoria y la dejó vacía, se mantiene la actual
-  if (passwordObligatoria || form.password) {
-    const errorPassword = validarPassword(form.password);
-    if (errorPassword) {
-      errores.password = errorPassword;
-    } else if (form.password !== form.repetirPassword) {
-      errores.repetirPassword = "Las contraseñas no coinciden.";
-    }
-  }
 
+// Se valida si es obligatoria (alta) o si escribió algo en cualquiera de los dos campos
+const quiereCambiarPassword = form.password || form.repetirPassword;
+
+if (passwordObligatoria || quiereCambiarPassword) {
+  const errorPassword = validarPassword(form.password);
+  if (errorPassword) {
+    errores.password = errorPassword;
+  } else if (form.password !== form.repetirPassword) {
+    errores.repetirPassword = "Las contraseñas no coinciden.";
+  }
+}
   return errores;
 };
