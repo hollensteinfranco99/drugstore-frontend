@@ -7,7 +7,7 @@ export interface UsuariosData {
   dni: string;
   cargo: string;
   estado: string;
-  email: string | null; // el cadete no tiene: no usa el sistema
+  email: string; // el cadete no tiene: no usa el sistema
   eliminado?: boolean;
 }
 
@@ -59,15 +59,7 @@ const GrillaUsuarios = ({
     { name: "Nombre", selector: (row) => row.nombre, grow: 2, wrap: true },
     { name: "DNI", selector: (row) => row.dni },
     { name: "Cargo", selector: (row) => row.cargo },
-    {
-      // Con acceso se muestra el email; sin acceso (cadete) se aclara
-      name: "Acceso",
-      selector: (row) => row.email ?? "",
-      cell: (row) =>
-        row.email ?? <span className="text-gray-400">Sin acceso</span>,
-      grow: 2,
-      wrap: true,
-    },
+    { name: "Email", selector: (row) => row.email, grow: 2, wrap: true },
     {
       name: "Estado",
       selector: (row) => row.estado,

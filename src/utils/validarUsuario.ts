@@ -1,9 +1,6 @@
 import { validarPassword } from "./validarPassword";
 
-export const CARGOS = ["Encargado", "Vendedor", "Cadete"];
-
-// El cadete no usa el sistema: no tiene email ni contraseña
-export const CARGO_SIN_ACCESO = "Cadete";
+export const CARGOS = ["Encargado", "Vendedor"];
 
 const DNI_REGEX = /^\d{7,8}$/; // 7 u 8 números
 const TELEFONO_REGEX = /^\d{10}$/; // 10 números
@@ -13,7 +10,7 @@ const EMAIL_REGEX = /^\S+@\S+\.\S+$/; // algo@algo.algo
 // Si no hay errores, devuelve un objeto vacío.
 //
 // passwordObligatoria: true al crear, o al editar a alguien que todavía
-//                      no tenía contraseña (un cadete que pasa a vendedor).
+//                      no tenía contraseña guardada.
 export const validarUsuario = (form: any, passwordObligatoria: boolean) => {
   const errores: Record<string, string> = {};
 
@@ -42,10 +39,7 @@ export const validarUsuario = (form: any, passwordObligatoria: boolean) => {
     errores.cargo = "Seleccioná un cargo.";
   }
 
-  // ---------- Acceso al sistema (el cadete no lo tiene) ----------
-  const pideAcceso = form.cargo !== "" && form.cargo !== CARGO_SIN_ACCESO;
-  if (!pideAcceso) return errores;
-
+  // ---------- Acceso al sistema ----------
   if (!EMAIL_REGEX.test(form.email.trim())) {
     errores.email = "El email no es válido.";
   } else if (form.email.trim().length > 100) {
@@ -54,13 +48,13 @@ export const validarUsuario = (form: any, passwordObligatoria: boolean) => {
 
   // Si no es obligatoria y la dejó vacía, se mantiene la actual
   if (passwordObligatoria || form.password) {
-  const errorPassword = validarPassword(form.password);
-  if (errorPassword) {
-    errores.password = errorPassword;
-  } else if (form.password !== form.repetirPassword) {
-    errores.repetirPassword = "Las contraseñas no coinciden.";
+    const errorPassword = validarPassword(form.password);
+    if (errorPassword) {
+      errores.password = errorPassword;
+    } else if (form.password !== form.repetirPassword) {
+      errores.repetirPassword = "Las contraseñas no coinciden.";
+    }
   }
-}
 
   return errores;
 };

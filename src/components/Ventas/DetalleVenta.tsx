@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import "../../css/colores.css";
 import { formatearPeso, formatearFechaHoraLarga } from "../../utils/formatear";
 import { formatearTexto } from "../../utils/formatearTexto";
+import { confirmar } from "../../utils/confirmar";
 
 // =====================================================================
 // FUNCIONES FUERA DEL COMPONENTE (no usan estado)
@@ -67,8 +68,12 @@ const DetalleVenta = () => {
 
   // 3. FUNCIONES
 const manejarAnular = async () => {
-  const confirmado = window.confirm("¿Seguro que querés anular esta venta?");
-  if (!confirmado) return;
+  // Anular
+const confirmado = await confirmar({
+  titulo: '¿Seguro que querés anular esta venta?',
+  textoConfirmar: 'Anular',
+});
+if (!confirmado) return;
 
   setAnulando(true);
   try {

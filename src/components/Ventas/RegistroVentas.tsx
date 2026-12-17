@@ -7,6 +7,7 @@ import { formatearPeso, formatearFechaLarga, formatearFecha } from "../../utils/
 import { formatearTexto } from "../../utils/formatearTexto";
 import {validarRango} from '../../utils/validarRango';
 import { calcularPromedio } from "../../utils/calcular";
+import { confirmar } from "../../utils/confirmar";
 
 // =====================================================================
 // CONSTANTES Y FUNCIONES FUERA DEL COMPONENTE (no usan estado)
@@ -183,7 +184,11 @@ const viendoHoy = inicio === hoy() && fin === hoy();
 };
 
   const manejarAnular = async (id: number) => {
-  const confirmado = window.confirm("¿Seguro que querés anular esta venta?");
+    const confirmado = await confirmar({
+  titulo: '¿Seguro que querés anular esta venta?',
+  textoConfirmar: 'Anular',
+});
+
   if (!confirmado) return;
 
   try {

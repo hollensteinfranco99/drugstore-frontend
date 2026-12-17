@@ -7,6 +7,7 @@ import "../../css/general.css";
 import "../../css/colores.css";
 import toast from "react-hot-toast";
 import { formatearPeso } from "../../utils/formatear.ts";
+import { confirmar } from "../../utils/confirmar.ts";
 
 // El backend devuelve categoriaId (número), no el nombre.
 type ProductoApi = ProductosData & { categoriaId: number };
@@ -60,10 +61,13 @@ const VerProductoBM = () => {
 const anular = async () => {
   if (!producto) return;
 
-  const confirmado = window.confirm(
-    `¿Seguro que querés anular "${producto.nombre}"?\n\nVa a quedar inactivo. Después podés reactivarlo.`,
-  );
-  if (!confirmado) return;
+  // Anular
+const confirmado = await confirmar({
+  titulo: `¿Seguro que querés anular "${producto.nombre}"?`,
+  descripcion: 'Va a quedar inactivo. Después podés reactivarlo.',
+  textoConfirmar: 'Anular',
+});
+if (!confirmado) return;
 
   setAnulando(true);
   try {
@@ -87,10 +91,13 @@ const anular = async () => {
 const reactivar = async () => {
   if (!producto) return;
 
-  const confirmado = window.confirm(
-    `¿Seguro que querés reactivar "${producto.nombre}"?\n\nVa a volver a estar activo con el stock que tenía.`,
-  );
-  if (!confirmado) return;
+// Reactivar
+const confirmado = await confirmar({
+  titulo: `¿Seguro que querés reactivar "${producto.nombre}"?`,
+  descripcion: 'Va a volver a estar activo con el stock que tenía.',
+  textoConfirmar: 'Reactivar',
+});
+if (!confirmado) return;
 
   setAnulando(true);
   try {

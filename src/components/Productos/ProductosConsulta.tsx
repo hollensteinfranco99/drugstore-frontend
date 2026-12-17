@@ -5,6 +5,7 @@ import { API_URL } from "../../config";
 import Icon from "../../common/Icon";
 import toast from "react-hot-toast";
 import { formatearPeso } from "../../utils/formatear";
+import { confirmar } from "../../utils/confirmar";
 
 
 type ProductoApi = ProductosData & { categoriaId: number };
@@ -162,11 +163,12 @@ const cambiarFavorito = async (producto: ProductosData) => {
 // Anula (da de baja) un producto: queda inactivo y no se puede reactivar
 
 const manejarAnular = async (producto: ProductosData) => {
-  const confirmado = window.confirm(
-    `¿Seguro que querés anular "${producto.nombre}"?\n\nVa a quedar inactivo. Después podés reactivarlo.`
-  );
-  if (!confirmado) return;
-
+const confirmado = await confirmar({
+  titulo: `¿Seguro que querés anular "${producto.nombre}"?`,
+  descripcion: 'Va a quedar inactivo. Después podés reactivarlo.',
+  textoConfirmar: 'Anular',
+});
+if (!confirmado) return;
   try {
     const respuesta = await fetch(`${API_URL}/productos/${producto.id}`, {
       method: "DELETE",
@@ -188,11 +190,12 @@ const manejarAnular = async (producto: ProductosData) => {
 };
 // Reactiva un producto anulado: vuelve con el stock que tenía
 const manejarReactivar = async (producto: ProductosData) => {
-  const confirmado = window.confirm(
-    `¿Seguro que querés reactivar "${producto.nombre}"?\n\nVa a volver a estar activo con el stock que tenía.`,
-  );
-  if (!confirmado) return;
-
+const confirmado = await confirmar({
+  titulo: `¿Seguro que querés reactivar "${producto.nombre}"?`,
+  descripcion: 'Va a volver a estar activo con el stock que tenía.',
+  textoConfirmar: 'Reactivar',
+});
+if (!confirmado) return;
   try {
     const respuesta = await fetch(
       `${API_URL}/productos/${producto.id}/reactivar`,

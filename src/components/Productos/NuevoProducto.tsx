@@ -27,6 +27,9 @@ const NuevoProducto = () => {
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [categorias, setCategorias] = useState<Categoria[]>([]);
 
+  // Mientras se envía el formulario, el botón queda bloqueado (evita el doble clic)
+  const [guardando, setGuardando] = useState(false);
+
   // Categorías para el select (una sola vez)
   useEffect(() => {
     const cargarCategorias = async () => {
@@ -93,55 +96,61 @@ const NuevoProducto = () => {
     }
   };
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+    // Si ya se está enviando, ignoramos el segundo clic o Enter
+    if (guardando) return;
 
-  const nuevos = validarProducto(form);
-  setErrores(nuevos);
-  if (Object.keys(nuevos).length > 0) return;
+    const nuevos = validarProducto(form);
+    setErrores(nuevos);
+    if (Object.keys(nuevos).length > 0) return;
 
-  // Los nombres tienen que coincidir con lo que espera el backend
-  const datos = {
-    nombre: form.nombre.trim(),
-    codigo: form.codigo.trim(),
-    categoriaId: form.categoria,
-    precioCosto: form.precioCosto,
-    precioVenta: form.precioVenta,
-    stock: form.stock,
-    stockMinimo: form.stockMinimo,
-    imagen: form.imagen || null,
-  };
+    // Los nombres tienen que coincidir con lo que espera el backend
+    const datos = {
+      nombre: form.nombre.trim(),
+      codigo: form.codigo.trim(),
+      categoriaId: form.categoria,
+      precioCosto: form.precioCosto,
+      precioVenta: form.precioVenta,
+      stock: form.stock,
+      stockMinimo: form.stockMinimo,
+      imagen: form.imagen || null,
+    };
 
-  // Crear = POST /productos | Editar = PUT /productos/:id
-  const url = esEdicion
-    ? `${API_URL}/productos/${id}`
-    : `${API_URL}/productos`;
+    // Crear = POST /productos | Editar = PUT /productos/:id
+    const url = esEdicion
+      ? `${API_URL}/productos/${id}`
+      : `${API_URL}/productos`;
 
-  try {
-    const respuesta = await fetch(url, {
-      method: esEdicion ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(datos),
-    });
-    const resultado = await respuesta.json();
+    setGuardando(true);
+    try {
+      const respuesta = await fetch(url, {
+        method: esEdicion ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos),
+      });
+      const resultado = await respuesta.json();
 
-    if (!respuesta.ok) {
-      // 409 = código repetido: lo mostramos debajo del campo código
-      if (respuesta.status === 409) {
-        setErrores({ codigo: resultado.mensaje });
-      } else {
-        toast.error(resultado.mensaje || "Ocurrió un error.");
+      if (!respuesta.ok) {
+        // 409 = código repetido: lo mostramos debajo del campo código
+        if (respuesta.status === 409) {
+          setErrores({ codigo: resultado.mensaje });
+        } else {
+          toast.error(resultado.mensaje || "Ocurrió un error.");
+        }
+        return;
       }
-      return;
-    }
 
-    toast.success(esEdicion ? "Producto actualizado" : "Producto guardado");
-    navigate(esEdicion ? `/verproducto/${id}` : "/productos");
-  } catch {
-    toast.error("No se pudo conectar con el servidor.");
-  }
-};
+      toast.success(esEdicion ? "Producto actualizado" : "Producto guardado");
+      navigate(esEdicion ? `/verproducto/${id}` : "/productos");
+    } catch {
+      toast.error("No se pudo conectar con el servidor.");
+    } finally {
+      // Se ejecuta siempre: si hubo error, puede volver a intentar
+      setGuardando(false);
+    }
+  };
 
   return (
     <div>
@@ -328,9 +337,10 @@ const handleSubmit = async (e: React.FormEvent) => {
             <article className="flex justify-end mt-3">
               <button
                 type="submit"
-                className="rounded-lg bg-gray-900 text-sm text-white py-2 px-3"
+                disabled={guardando}
+                className="rounded-lg bg-gray-900 text-sm text-white py-2 px-3 disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                Guardar producto
+                {guardando ? "Guardando..." : "Guardar producto"}
               </button>
             </article>
           </section>
